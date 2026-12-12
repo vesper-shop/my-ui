@@ -17,5 +17,10 @@ export default defineConfig({
     workers_dev: false,
     preview_urls: false,
     routes: [{ pattern: "ui.you-find.me", custom_domain: true }],
+    observability: {
+      logs: { enabled: true, invocation_logs: true },
+      traces: { enabled: true },
+      issues: { enabled: true },
+    },
   },
 });
