@@ -17,9 +17,9 @@ const takes: Take[] = [
     url: "http://localhost:5181/",
     play: async (page) => {
       await page.mouse.move(700, 450, { steps: 6 });
-      for (let step = 0; step < 6; step += 1) {
-        await page.mouse.wheel(0, 140);
-        await page.waitForTimeout(160);
+      for (let step = 0; step < 42; step += 1) {
+        await page.mouse.wheel(0, 20);
+        await page.waitForTimeout(25);
       }
       for (const name of ["Fairy精选", "求助信息", "全部"]) {
         const tab = page.getByRole("tab", { name, exact: true });
@@ -34,8 +34,11 @@ const takes: Take[] = [
       await post.click();
       await page.waitForTimeout(900);
       await page.mouse.move(1000, 420, { steps: 6 });
-      await page.mouse.wheel(0, 260);
-      await page.waitForTimeout(600);
+      for (let step = 0; step < 13; step += 1) {
+        await page.mouse.wheel(0, 20);
+        await page.waitForTimeout(25);
+      }
+      await page.waitForTimeout(300);
       const reply = page.getByRole("button", { name: "加班布，下班吧" });
       await reply.hover();
       await page.waitForTimeout(200);
@@ -327,7 +330,7 @@ for (const take of takes) {
     "-i",
     file,
     "-vf",
-    "fps=30,scale=960:600:flags=lanczos",
+    "mpdecimate=max=2,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir,scale=960:600:flags=lanczos",
     "-c:v",
     "libx264",
     "-crf",

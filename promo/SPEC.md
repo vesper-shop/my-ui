@@ -1,6 +1,6 @@
 # SPEC: my-ui
 
-Storyline C. 86 s, 1920×1080, 30 fps, Chinese on-screen copy, synthesised music: 120 BPM funk /
+Storyline C. 82 s, 1920×1080, 30 fps, Chinese on-screen copy, synthesised music: 120 BPM funk /
 city pop (electric-piano stabs, slap-style bass, swung hats, brass hits on the cuts). Every cut
 lands on a bar line (2 s).
 
@@ -25,7 +25,7 @@ name, theme colours and style, having seen each demo in use, and where to follow
 | 4   | 36–52 | 狸狸通信, same structure on paper                                                                                                                                                                                                    |
 | 5   | 52–68 | 普瑞赛斯, same structure on light grey                                                                                                                                                                                               |
 | 6   | 68–76 | the four names over the four demos playing side by side                                                                                                                                                                              |
-| 7   | 76–86 | name, the four names, 「基于 React 与 Base UI」; a cursor presses **Follow @yiming9876 on X** at 78.45 and it turns to Following                                                                                                     |
+| 7   | 76–82 | name, the four names, 「基于 React 与 Base UI」; a cursor presses **Follow @yiming9876 on X** at 78.45 and it turns to Following                                                                                                     |
 
 ## Footage
 

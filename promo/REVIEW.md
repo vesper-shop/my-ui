@@ -1,6 +1,6 @@
 # Review
 
-Render: `renders/promo_2026-11-08_20-42-22.mp4`, 1920×1080, 30 fps, 86.0 s, with audio.
+Render: `renders/promo_2026-11-08_21-46-02.mp4`, 1920×1080, 30 fps, 82.0 s, with audio.
 
 ## Measured
 

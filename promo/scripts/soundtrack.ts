@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SR = 48000;
-const LENGTH = 86;
+const LENGTH = 82;
 const BEAT = 60 / 120;
 const BAR = BEAT * 4;
 const CUTS = [4, 20, 36, 52, 68, 76];
@@ -30,7 +30,7 @@ for (let bar = 0; bar < bars; bar += 1) {
   const chord = chords[bar % 4];
   const root = roots[bar % 4];
   const isIntro = barStart < 4;
-  const isOutro = barStart >= 82;
+  const isOutro = barStart >= 78;
 
   for (let step = 0; step < 16; step += 1) {
     const swing = step % 2 === 1 ? 0.025 : 0;
