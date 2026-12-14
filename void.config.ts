@@ -16,7 +16,7 @@ export default defineConfig({
     compatibility_date: "2026-11-01",
     workers_dev: false,
     preview_urls: false,
-    routes: [{ pattern: "ui.you-find.me", custom_domain: true }],
+    routes: [{ pattern: "ui.kawa.ee", custom_domain: true }],
     observability: {
       logs: { enabled: true, invocation_logs: true },
       traces: { enabled: true },

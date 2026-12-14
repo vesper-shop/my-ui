@@ -10,7 +10,7 @@ export const links = {
   source: "https://github.com/vesper-shop/my-ui",
   github: "https://github.com/Pleasurecruise",
   x: "https://x.com/yiming9876",
-  designSystem: "https://design.you-find.me",
+  designSystem: "https://design.kawa.ee",
 };
 
 export const storybookUrl = import.meta.env.DEV ? "http://localhost:6006" : "/storybook";

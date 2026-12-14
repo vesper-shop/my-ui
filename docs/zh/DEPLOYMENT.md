@@ -18,7 +18,7 @@ pnpm run deploy
 
 ## 网址
 
-网站地址是 https://ui.you-find.me。每次推送到 GitHub 的 `main` 分支，Cloudflare 也会自动构建并部署。
+网站地址是 https://ui.kawa.ee。每次推送到 GitHub 的 `main` 分支，Cloudflare 也会自动构建并部署。
 
 <details>
 <summary>技术细节</summary>

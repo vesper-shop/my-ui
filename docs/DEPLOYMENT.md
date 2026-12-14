@@ -20,7 +20,7 @@ The first upload opens a browser so you can sign in to Cloudflare; after that yo
 
 ## The address
 
-The site lives at https://ui.you-find.me. Every push to `main` on GitHub also builds and deploys
+The site lives at https://ui.kawa.ee. Every push to `main` on GitHub also builds and deploys
 it on Cloudflare.
 
 <details>

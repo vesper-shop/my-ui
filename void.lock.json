@@ -8,10 +8,22 @@
     "preview_urls": false,
     "routes": [
       {
-        "pattern": "ui.you-find.me",
+        "pattern": "ui.kawa.ee",
         "custom_domain": true
       }
-    ]
+    ],
+    "observability": {
+      "logs": {
+        "enabled": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": true
+      },
+      "issues": {
+        "enabled": true
+      }
+    }
   },
   "resolved": {
     "name": "my-ui",
@@ -21,10 +33,22 @@
     "preview_urls": false,
     "routes": [
       {
-        "pattern": "ui.you-find.me",
+        "pattern": "ui.kawa.ee",
         "custom_domain": true
       }
-    ]
+    ],
+    "observability": {
+      "logs": {
+        "enabled": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": true
+      },
+      "issues": {
+        "enabled": true
+      }
+    }
   },
-  "text": "{\n  \"name\": \"my-ui\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-11-01\",\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"ui.you-find.me\",\n      \"custom_domain\": true\n    }\n  ]\n}\n"
+  "text": "{\n  \"name\": \"my-ui\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-11-01\",\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"ui.kawa.ee\",\n      \"custom_domain\": true\n    }\n  ],\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": true\n    },\n    \"issues\": {\n      \"enabled\": true\n    }\n  }\n}\n"
 }
