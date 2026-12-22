@@ -38,7 +38,7 @@ pnpm run deploy
 介绍站最先构建，因为它会清空 `dist/`。随后 Storybook 构建到 `dist/storybook/`，各 demo 构建到
 `dist/<ui>/`，两者都用相对资源路径。
 
-`apps/overview/static-pages.ts` 为每篇文档的两种语言各写一个 HTML 文件，带自己的标题、描述和正文，
+`apps/overview/static-pages.ts` 为每篇文档的两种语言各写一个 HTML 文件和一个 `.md` 文件，HTML 带自己的标题、描述和正文，
 不运行 JavaScript 的爬虫也能读。它还根据 `docs/` 生成 `llms.txt`、`llms-full.txt` 和 `sitemap.xml`，
 新增文档不用另外处理。不存在的路径返回 `404.html` 和 404 状态码。
 

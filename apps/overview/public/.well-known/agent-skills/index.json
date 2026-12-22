@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "use-my-ui",
+      "type": "skill-md",
+      "description": "Choose and apply a visual style from my-ui, a set of React UIs built on Base UI. Use when asked to build an interface in one of these styles.",
+      "url": "/.well-known/agent-skills/use-my-ui/SKILL.md",
+      "digest": "sha256:b452365c01db2eae6c24b30a7173b9f29211078b3cebdf7dda2ad0d891fc0fa7"
+    }
+  ]
+}

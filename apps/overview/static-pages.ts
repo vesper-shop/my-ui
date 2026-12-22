@@ -11,16 +11,17 @@ const uis = files.filter((file) => file.startsWith("ui/")).map((file) => file.sl
 const author = { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" };
 
 const locales = [
-  { lang: "en", folder: "", prefix: "", home: "/" },
-  { lang: "zh-CN", folder: "zh/", prefix: "/zh", home: "/zh" },
-].map(({ lang, folder, prefix, home }) => ({
+  { lang: "en", folder: "", prefix: "", home: "/", file: "index" },
+  { lang: "zh-CN", folder: "zh/", prefix: "/zh", home: "/zh", file: "zh" },
+].map(({ lang, folder, prefix, home, file }) => ({
   lang,
   home,
-  docs: files.map((file) => {
-    const source = readFileSync(new URL(`${folder}${file}`, docsFolder), "utf8");
+  file,
+  docs: files.map((name) => {
+    const source = readFileSync(new URL(`${folder}${name}`, docsFolder), "utf8");
     const [heading, summary] = source.split("\n\n");
     return {
-      path: `${prefix}/docs/${file.slice(0, -3).toLowerCase()}`,
+      path: `${prefix}/docs/${name.slice(0, -3).toLowerCase()}`,
       title: heading.replace("# ", ""),
       summary: summary.replaceAll("\n", " "),
       source,
@@ -34,7 +35,14 @@ function docLinks(docs: (typeof locales)[number]["docs"]) {
 
 function renderPage(
   html: string,
-  page: { lang: string; paths: string[]; path: string; title: string; markdown: string },
+  page: {
+    lang: string;
+    paths: string[];
+    path: string;
+    file: string;
+    title: string;
+    markdown: string;
+  },
   summary: string,
   type: string,
 ) {
@@ -57,6 +65,7 @@ function renderPage(
       (path, index) =>
         `<link rel="alternate" hreflang="${locales[index].lang}" href="${origin}${path}" />`,
     ),
+    `<link rel="alternate" type="text/markdown" href="${origin}/${page.file}.md" />`,
     `<meta property="og:url" content="${origin}${page.path}" />`,
     `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`,
   ].join("\n    ");
@@ -76,7 +85,7 @@ function renderPage(
     );
 }
 
-/** Writes a readable HTML file per route, llms.txt and the sitemap for crawlers without JavaScript. */
+/** Writes a readable HTML and Markdown file per route, llms.txt and the sitemap for crawlers without JavaScript. */
 export function staticPages(): Plugin {
   return {
     name: "static-pages",
@@ -96,21 +105,24 @@ export function staticPages(): Plugin {
         const emit = (fileName: string, source: string) =>
           this.emitFile({ type: "asset", fileName, source });
 
-        for (const { lang, home, docs } of locales) {
+        for (const { lang, home, file, docs } of locales) {
+          const markdown = `${intro}\n\n${docLinks(docs)}\n\n${demos}\n`;
           const page = renderPage(
             html,
             {
               lang,
               path: home,
+              file,
               paths: locales.map((locale) => locale.home),
               title: "my-ui",
-              markdown: `${intro}\n\n${docLinks(docs)}\n\n${demos}`,
+              markdown,
             },
             summary,
             "WebSite",
           );
           if (home === "/") index.source = page;
-          else emit(`${home.slice(1)}.html`, page);
+          else emit(`${file}.html`, page);
+          emit(`${file}.md`, markdown);
           for (const [position, doc] of docs.entries()) {
             emit(
               `${doc.path.slice(1)}.html`,
@@ -119,6 +131,7 @@ export function staticPages(): Plugin {
                 {
                   lang,
                   path: doc.path,
+                  file: doc.path.slice(1),
                   paths: locales.map((locale) => locale.docs[position].path),
                   title: `${doc.title} — my-ui`,
                   markdown: doc.source,
@@ -127,6 +140,7 @@ export function staticPages(): Plugin {
                 "TechArticle",
               ),
             );
+            emit(`${doc.path.slice(1)}.md`, doc.source);
           }
         }
         emit(

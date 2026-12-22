@@ -41,7 +41,7 @@ The site is a static Cloudflare Worker deployed with Void. Configuration lives i
 The site builds first because it empties `dist/`. Storybook then builds into `dist/storybook/`
 and each demo into `dist/<ui>/`, both with relative asset paths.
 
-`apps/overview/static-pages.ts` writes one HTML file per document in both languages, with its own
+`apps/overview/static-pages.ts` writes one HTML file and one `.md` file per document in both languages, with its own
 title, description and readable text for crawlers that do not run JavaScript. It also writes
 `llms.txt`, `llms-full.txt` and `sitemap.xml` from `docs/`, so a new document needs no extra step.
 Unknown paths get `404.html` with a 404 status.
