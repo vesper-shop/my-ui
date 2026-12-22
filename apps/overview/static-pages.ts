@@ -8,7 +8,12 @@ const files = readdirSync(docsFolder, { recursive: true, encoding: "utf8" })
   .filter((file) => file.endsWith(".md") && !file.startsWith("zh/"))
   .toSorted();
 const uis = files.filter((file) => file.startsWith("ui/")).map((file) => file.slice(3, -3));
-const author = { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" };
+const author = {
+  "@type": "Person",
+  "@id": "https://kawa.ee/#person",
+  name: "Pleasure1234",
+  url: "https://kawa.ee/",
+};
 
 const locales = [
   { lang: "en", folder: "", prefix: "", home: "/", file: "index" },
