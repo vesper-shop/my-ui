@@ -36,8 +36,11 @@ pnpm run deploy
 | `/<ui>/`      | 该 UI 的 demo                        |
 
 介绍站最先构建，因为它会清空 `dist/`。随后 Storybook 构建到 `dist/storybook/`，各 demo 构建到
-`dist/<ui>/`，两者都用相对资源路径。其余路径回退到介绍站，由它渲染 `/docs/` 和 `/zh/docs/` 下的文档，
-其他路径显示 404 页。
+`dist/<ui>/`，两者都用相对资源路径。
+
+`apps/overview/static-pages.ts` 为每篇文档的两种语言各写一个 HTML 文件，带自己的标题、描述和正文，
+不运行 JavaScript 的爬虫也能读。它还根据 `docs/` 生成 `llms.txt`、`llms-full.txt` 和 `sitemap.xml`，
+新增文档不用另外处理。不存在的路径返回 `404.html` 和 404 状态码。
 
 要用 `pnpm run deploy`，不能写 `pnpm deploy`（那是 pnpm 自带的命令）。它执行 `void deploy --platform cloudflare`：先跑 `pnpm run build`，再把 `dist/` 作为 Worker
 的静态资源上传。Worker 名为 `my-ui`，只挂 `cloudflare.routes` 里的自定义域名，`workers.dev` 和预览地址都关闭。

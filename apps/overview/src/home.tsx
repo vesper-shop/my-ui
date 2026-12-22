@@ -1,7 +1,35 @@
 import { copy, demoUrl, docs, localeHref, storybookUrl, uis } from "@/data";
-import { type CSSProperties, useSyncExternalStore } from "react";
+import { type CSSProperties, useEffect, useRef, useSyncExternalStore } from "react";
 import { getPreviewHeights, subscribePreviewHeights } from "@/preview-heights";
-import type { HomeProps } from "@/types";
+import type { HomeProps, PreviewProps } from "@/types";
+
+function Preview({ story, title, height }: PreviewProps) {
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        element.src = `${storybookUrl}/iframe.html?id=${story}&viewMode=story`;
+        observer.disconnect();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [story]);
+
+  return (
+    <iframe
+      ref={frame}
+      title={title}
+      className="ui-card__preview"
+      style={{ "--preview-height": `${height}px` } as CSSProperties}
+    />
+  );
+}
 
 export function Home({ locale }: HomeProps) {
   const text = copy[locale];
@@ -56,16 +84,10 @@ export function Home({ locale }: HomeProps) {
                 <h3>{ui.name[locale]}</h3>
                 <p>{ui.style[locale]}</p>
               </header>
-              <iframe
+              <Preview
+                story={`${ui.id}-showcase--default`}
                 title={`${ui.name[locale]} components`}
-                src={`${storybookUrl}/iframe.html?id=${ui.id}-showcase--default&viewMode=story`}
-                loading="lazy"
-                className="ui-card__preview"
-                style={
-                  {
-                    "--preview-height": `${heights[`${ui.id}-showcase--default`]}px`,
-                  } as CSSProperties
-                }
+                height={heights[`${ui.id}-showcase--default`]}
               />
               <nav className="ui-card__links" aria-label={`${ui.name[locale]} links`}>
                 <a href={demoUrl(ui)}>{text.demo}</a>

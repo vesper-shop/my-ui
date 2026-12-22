@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "vp lint",
     "format": "vp fmt",
-    "deploy": "void deploy --platform cloudflare"
+    "deploy": "void deploy --platform cloudflare",
+    "perf": "lhci autorun"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",

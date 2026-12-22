@@ -76,3 +76,9 @@ export interface PreviewHeightMessage {
   id: string;
   height: number;
 }
+
+export interface PreviewProps {
+  story: string;
+  title: string;
+  height: number;
+}

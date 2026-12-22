@@ -32,6 +32,7 @@ pnpm check                     # formatting, lint, and TypeScript across the wor
 pnpm build                     # build dist/: the overview site, Storybook, every demo
 pnpm test                      # unit tests
 pnpm e2e                       # end-to-end tests against every demo
+pnpm perf                      # Lighthouse budgets on the live site; needs the global lhci (npm:@lhci/cli)
 pnpm dev                       # the overview site, Storybook and every demo together
 pnpm storybook                 # Storybook for every UI
 pnpm demo:<ui>                 # one UI's demo page

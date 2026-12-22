@@ -16,3 +16,4 @@ playwright-report/
 promo/.hyperframes/
 promo/renders/
 promo/footage/raw/
+.lighthouseci/

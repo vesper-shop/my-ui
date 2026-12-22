@@ -3,12 +3,12 @@ import { defineConfig } from "void/config";
 export default defineConfig({
   target: "cloudflare",
   inference: {
-    appType: "spa",
+    appType: "static",
     build: "pnpm run build",
     outputDir: "dist",
   },
   routing: {
-    notFound: "single-page-application",
+    notFound: "404-page",
   },
   cloudflare: {
     name: "my-ui",
