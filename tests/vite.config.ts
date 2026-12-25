@@ -6,5 +6,10 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["unit/**/*.test.{ts,tsx}"],
+    coverage: {
+      allowExternal: true,
+      include: ["../packages/*/src/**/*.{ts,tsx}"],
+      thresholds: { statements: 90, branches: 80, functions: 90, lines: 90 },
+    },
   },
 });

@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vp test run",
     "e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "coverage": "vp test run --coverage"
   },
   "devDependencies": {
     "@my-ui/furbobo-gossip": "workspace:*",
@@ -15,6 +16,7 @@
     "@my-ui/prts": "workspace:*",
     "@playwright/test": "1.66.1",
     "@testing-library/react": "16.3.3",
+    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "31.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
